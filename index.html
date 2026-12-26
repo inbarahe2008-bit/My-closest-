@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#fce8f0">
+<title>My Closet ♡</title>
+<style>
+:root {
+  --pink:#e8a9c1;
+  --dark:#89566f;
+  --light:#fff5f8;
+  --pale:#fce8f0;
+  --white:#fffdfd;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--light);
+  color:#614b57;
+  font-family:-apple-system,BlinkMacSystemFont,"Arial",sans-serif;
+}
+header {
+  background:var(--pale);
+  padding:28px 20px 20px;
+  border-radius:0 0 28px 28px;
+}
+header h1 {
+  margin:0;
+  color:var(--dark);
+  font-family:Georgia,serif;
+  font-size:32px;
+}
+header p {margin:7px 0 0;color:#a77d91}
+nav {
+  display:flex;
+  justify-content:space-around;
+  padding:12px 5px;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:5;
+  box-shadow:0 2px 8px #e9cbd6;
+}
+nav button {
+  border:0;
+  background:none;
+  color:#987589;
+  font-size:13px;
+  padding:8px 5px;
+}
+nav button.active {color:#bd7193;font-weight:bold}
+main {padding:18px;max-width:650px;margin:auto}
+h2 {color:var(--dark);font-size:21px}
+h3 {color:var(--dark)}
+button,.action {
+  cursor:pointer;
+  font-family:inherit;
+}
+.primary {
+  background:var(--pink);
+  color:white;
+  border:0;
+  border-radius:15px;
+  padding:12px 18px;
+  font-size:15px;
+  font-weight:bold;
+}
+.secondary {
+  background:white;
+  color:var(--dark);
+  border:1px solid #edccda;
+  border-radius:13px;
+  padding:10px 14px;
+}
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #e8cbd7;
+  border-radius:12px;
+  background:white;
+  color:#614b57;
+  font-size:15px;
+  margin:6px 0 12px;
+}
+label {font-size:14px;color:var(--dark)}
+.panel {
+  background:white;
+  padding:16px;
+  border-radius:19px;
+  margin:15px 0;
+  box-shadow:0 3px 12px #eedde4;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.item {
+  background:white;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 2px 9px #ead8df;
+  position:relative;
+  border:2px solid transparent;
+}
+.item.selected {border-color:#d98eaf}
+.item img {
+  width:100%;
+  height:155px;
+  object-fit:cover;
+  background:#f9eaf0;
+  display:block;
+}
+.item-info {padding:9px}
+.item-info strong {font-size:14px}
+.item-info small {display:block;color:#a78797;margin-top:4px}
+.item input[type=checkbox] {width:auto;margin:8px}
+.remove {
+  border:0;background:none;color:#b77991;font-size:12px;
+  padding:5px;
+}
+.heart {
+  border:0;background:white;border-radius:50%;
+  position:absolute;top:8px;left:8px;
+  width:32px;height:32px;font-size:18px;
+}
+.hidden {display:none!important}
+.empty {text-align:center;padding:35px 12px;color:#b28d9e}
+.outfit {
+  background:white;
+  border-radius:18px;
+  padding:13px;
+  margin:14px 0;
+  box-shadow:0 2px 10px #ead8df;
+}
+.outfit-images {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:5px;
+  margin-top:10px;
+}
+.outfit-images img {
+  width:100%;height:105px;object-fit:cover;border-radius:9px;
+}
+.small-button {
+  border:0;background:#fce8f0;color:#95627a;
+  padding:8px 12px;border-radius:10px;margin:5px 3px;
+}
+#notice {
+  position:fixed;bottom:22px;left:15px;right:15px;
+  background:#89566f;color:white;padding:13px;
+  border-radius:14px;text-align:center;
+  display:none;z-index:20;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My Closet ♡</h1>
+  <p>Your wardrobe, your style.</p>
+</header>
+
+<nav>
+  <button class="active" data-page="wardrobe">👗 הארון</button>
+  <button data-page="builder">✨ בניית לוק</button>
+  <button data-page="favorites">♡ מועדפים</button>
+</nav>
+
+<main>
+
+<section id="wardrobe">
+  <h2>הארון שלי ♡</h2>
+  <div class="panel">
+    <h3>הוסיפי פריט חדש</h3>
+    <label>שם הפריט</label>
+    <input id="itemName" placeholder="למשל: גופייה ורודה">
+    <label>קטגוריה</label>
+    <select id="itemCategory">
+      <option value="tops">חולצות וגופיות</option>
+      <option value="bottoms">מכנסיים וחצאיות</option>
+      <option value="dresses">שמלות ואוברולים</option>
+      <option value="shoes">נעליים</option>
+      <option value="accessories">אקססוריז</option>
+      <option value="outerwear">מעילים ועליוניות</option>
+    </select>
+    <label>תמונה מהגלריה</label>
+    <input id="itemImage" type="file" accept="image/*">
+    <button class="primary" id="addItem">+ הוספת פריט לארון</button>
+  </div>
+
+  <label>סינון לפי קטגוריה</label>
+  <select id="filter">
+    <option value="all">כל הבגדים</option>
+    <option value="tops">חולצות וגופיות</option>
+    <option value="bottoms">מכנסיים וחצאיות</option>
+    <option value="dresses">שמלות ואוברולים</option>
+    <option value="shoes">נעליים</option>
+    <option value="accessories">אקססוריז</option>
+    <option value="outerwear">מעילים ועליוניות</option>
+  </select>
+  <div id="wardrobeGrid" class="grid"></div>
+</section>
+
+<section id="builder" class="hidden">
+  <h2>בואי נרכיב לוק ✨</h2>
+  <div class="panel">
+    <p>בחרי את הפריטים שאת רוצה לשלב יחד:</p>
+    <div id="builderGrid" class="grid"></div>
+    <label>שם ללוק</label>
+    <input id="outfitName" placeholder="למשל: לוק לדייט ♡">
+    <button class="primary" id="saveOutfit">שמירת הלוק ♡</button>
+    <button class="secondary" id="randomOutfit">🎲 הפתיעי אותי!</button>
+  </div>
+  <h3>הלוק שבחרתי</h3>
+  <div id="selectedPreview" class="grid"></div>
+</section>
+
+<section id="favorites" class="hidden">
+  <h2>הלוקים האהובים עליי ♡</h2>
+  <div id="favoritesList"></div>
+</section>
+
+</main>
+<div id="notice"></div>
+
+<script>
+const DB_NAME = "MyClosetDB";
+let db;
+let clothes = [];
+let outfits = [];
+let selected = [];
+
+const categories = {
+  tops:"חולצות וגופיות",
+  bottoms:"מכנסיים וחצאיות",
+  dresses:"שמלות ואוברולים",
+  shoes:"נעליים",
+  accessories:"אקססוריז",
+  outerwear:"מעילים ועליוניות"
+};
+
+function openDB() {
+  return new Promise((resolve,reject)=>{
+    const request = indexedDB.open(DB_NAME,1);
+    request.onupgradeneeded = () => {
+      const d = request.result;
+      d.createObjectStore("clothes",{keyPath:"id"});
+      d.createObjectStore("outfits",{keyPath:"id"});
+    };
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+
+function store(name,mode="readonly") {
+  return db.transaction(name,mode).objectStore(name);
+}
+function getAll(name) {
+  return new Promise((resolve,reject)=>{
+    const r=store(name).getAll();
+    r.onsuccess=()=>resolve(r.result);
+    r.onerror=()=>reject(r.error);
+  });
+}
+function put(name,item) {
+  return new Promise((resolve,reject)=>{
+    const r=store(name,"readwrite").put(item);
+    r.onsuccess=()=>resolve();
+    r.onerror=()=>reject(r.error);
+  });
+}
+function remove(name,id) {
+  return new Promise((resolve,reject)=>{
+    const r=store(name,"readwrite").delete(id);
+    r.onsuccess=()=>resolve();
+    r.onerror=()=>reject(r.error);
+  });
+}
+function notify(message) {
+  const n=document.getElementById("notice");
+  n.textContent=message;
+  n.style.display="block";
+  setTimeout(()=>n.style.display="none",2500);
+}
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+function makeId() {
+  return Date.now().toString(36)+Math.random().toString(36).slice(2);
+}
+async function refresh() {
+  clothes=await getAll("clothes");
+  outfits=await getAll("outfits");
+  renderWardrobe();
+  renderBuilder();
+  renderFavorites();
+}
+function itemCard(item,selectable=false) {
+  const checked=selected.includes(item.id);
+  return `
+  <div class="item ${checked?"selected":""}">
+    <img src="${item.image}" alt="${escapeHTML(item.name)}">
+    <div class="item-info">
+      <strong>${escapeHTML(item.name)}</strong>
+      <small>${categories[item.category]}</small>
+      ${selectable
+        ? `<label><input type="checkbox" data-select="${item.id}" ${checked?"checked":""}> בחירה ללוק</label>`
+        : `<button class="remove" data-delete="${item.id}">מחיקת פריט</button>`}
+    </div>
+  </div>`;
+}
+function renderWardrobe() {
+  const filter=document.getElementById("filter").value;
+  const list=clothes.filter(x=>filter==="all"||x.category===filter);
+  document.getElementById("wardrobeGrid").innerHTML=
+    list.length?list.map(x=>itemCard(x)).join():
+    `<div class="empty">הארון שלך מחכה לבגדים הראשונים ♡</div>`;
+}
+function renderBuilder() {
+  document.getElementById("builderGrid").innerHTML=
+    clothes.length?clothes.map(x=>itemCard(x,true)).join():
+    `<div class="empty">קודם הוסיפי בגדים לארון שלך ♡</div>`;
+  renderPreview();
+}
+function renderPreview() {
+  const list=clothes.filter(x=>selected.includes(x.id));
+  document.getElementById("selectedPreview").innerHTML=
+    list.map(x=>`<div class="item"><img src="${x.image}"><div class="item-info">${escapeHTML(x.name)}</div></div>`).join()
+    || `<div class="empty">עוד לא בחרת פריטים</div>`;
+}
+function renderFavorites() {
+  const fav=outfits.filter(x=>x.favorite);
+  document.getElementById("favoritesList").innerHTML=
+    fav.length?fav.map(outfitCard).join():
+    `<div class="empty">עדיין אין לך לוקים מועדפים ♡</div>`;
+}
+function outfitCard(outfit) {
+  const items=outfit.items.map(id=>clothes.find(x=>x.id===id)).filter(Boolean);
+  return `<div class="outfit">
+    <strong>${escapeHTML(outfit.name)}</strong>
+    <div class="outfit-images">
+      ${items.map(x=>`<img src="${x.image}" alt="${escapeHTML(x.name)}">`).join("")}
+    </div>
+    <button class="small-button" data-favorite="${outfit.id}">♡ הסרה מהמועדפים</button>
+    <button class="small-button" data-outfit-delete="${outfit.id}">מחיקה</button>
+  </div>`;
+}
+
+document.getElementById("addItem").onclick=async()=>{
+  const name=document.getElementById("itemName").value.trim();
+  const category=document.getElementById("itemCategory").value;
+  const file=document.getElementById("itemImage").files[0];
+  if(!name||!file){notify("צריך להוסיף שם ותמונה ♡");return}
+  if(!file.type.startsWith("image/")){notify("בחרי קובץ תמונה");return}
+  try {
+    const image=await new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=()=>resolve(reader.result);
+      reader.onerror=()=>reject(reader.error);
+      reader.readAsDataURL(file);
+    });
+    await put("clothes",{id:makeId(),name,category,image});
+    document.getElementById("itemName").value="";
+    document.getElementById("itemImage").value="";
+    await refresh();
+    notify("הפריט נוסף לארון! ♡");
+  } catch(e) {notify("לא הצלחנו לשמור את התמונה")}
+};
+
+document.getElementById("filter").onchange=renderWardrobe;
+
+document.addEventListener("change",e=>{
+  if(e.target.dataset.select) {
+    const id=e.target.dataset.select;
+    selected=e.target.checked
+      ? [...selected,id]
+      : selected.filter(x=>x!==id);
+    renderBuilder();
+  }
+});
+document.addEventListener("click",async e=>{
+  const id=e.target.dataset.delete;
+  if(id) {
+    await remove("clothes",id);
+    selected=selected.filter(x=>x!==id);
+    await refresh();
+    notify("הפריט נמחק");
+  }
+  const fav=e.target.dataset.favorite;
+  if(fav) {
+    const o=outfits.find(x=>x.id===fav);
+    if(o){o.favorite=false;await put("outfits",o);await refresh()}
+  }
+  const del=e.target.dataset.outfitDelete;
+  if(del) {
+    await remove("outfits",del);
+    await refresh();
+    notify("הלוק נמחק");
+  }
+});
+
+document.getElementById("saveOutfit").onclick=async()=>{
+  if(!selected.length){notify("בחרי לפחות פריט אחד ♡");return}
+  const name=document.getElementById("outfitName").value.trim()||"הלוק שלי";
+  await put("outfits",{
+    id:makeId(),name,items:[...selected],favorite:false
+  });
+  selected=[];
+  document.getElementById("outfitName").value="";
+  await refresh();
+  notify("הלוק נשמר בהצלחה! ♡");
+};
+
+document.getElementById("randomOutfit").onclick=()=>{
+  if(!clothes.length){notify("הוסיפי קודם בגדים לארון ♡");return}
+  const dresses=clothes.filter(x=>x.category==="dresses");
+  const tops=clothes.filter(x=>x.category==="tops");
+  const bottoms=clothes.filter(x=>x.category==="bottoms");
+  const shoes=clothes.filter(x=>x.category==="shoes");
+  const extras=clothes.filter(x=>["accessories","outerwear"].includes(x.category));
+  const pick=a=>a.length?a[Math.floor(Math.random()*a.length)]:null;
+  const base=pick(dresses)||null;
+  const result=base?[base]:[pick(tops),pick(bottoms)].filter(Boolean);
+  [pick(shoes),pick(extras)].filter(Boolean).forEach(x=>result.push(x));
+  if(!result.length) result.push(pick(clothes));
+  selected=result.map(x=>x.id);
+  renderBuilder();
+  notify("הנה לוק חדש בשבילך! ✨");
+};
+
+document.querySelectorAll("nav button").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    ["wardrobe","builder","favorites"].forEach(id=>{
+      document.getElementById(id).classList.toggle("hidden",id!==btn.dataset.page);
+    });
+    if(btn.dataset.page==="builder")renderBuilder();
+    if(btn.dataset.page==="favorites")renderFavorites();
+  };
+});
+
+(async()=>{
+  try {
+    db=await openDB();
+    await refresh();
+  } catch(e) {
+    notify("לא ניתן לפתוח את הארון. נסי לרענן את הדף.");
+  }
+})();
+</script>
+</body>
+</html>
